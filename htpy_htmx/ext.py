@@ -50,13 +50,12 @@ def live(attribute: str, expression: str, *, inherited: bool = False) -> dict[st
     return {f"hx-live:{attribute}{':inherited' if inherited else ''}": expression}
 
 
-def optimistic(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
-    """Shows optimistic content during request.
+def pending(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
+    """Show custom content during requests - from loading states to optimistic updates.
 
-    Note: This is an extension attribute. To use it, you must include the optimistic extension.
-    https://four.htmx.org/reference/attributes/hx-optimistic
+    https://four.htmx.org/extensions/hx-pending
     """
-    return {f"hx-optimistic{':inherited' if inherited else ''}": selector}
+    return {f"hx-pending{':inherited' if inherited else ''}": selector}
 
 
 def browser_indicator(show_indicator: bool = True, *, inherited: bool = False) -> dict[str, str]:
@@ -80,8 +79,7 @@ def preload(
 ) -> dict[str, str]:
     """Preloads content before user triggers request.
 
-    Note: This is an extension attribute. To use it, you must include the preload extension.
-    https://four.htmx.org/reference/attributes/hx-preload
+    https://four.htmx.org/extensions/hx-preload
     """
     return {f"hx-preload{':inherited' if inherited else ''}": event}
 

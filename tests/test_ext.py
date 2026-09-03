@@ -28,9 +28,9 @@ def test_live() -> None:
     )
 
 
-def test_optimistic() -> None:
-    a = h.div("#div1", ext.optimistic("#liked-state"))
-    assert str(a) == '<div id="div1" hx-optimistic="#liked-state"></div>'
+def test_pending() -> None:
+    a = h.div("#div1", ext.pending("#liked-state"))
+    assert str(a) == '<div id="div1" hx-pending="#liked-state"></div>'
 
 
 def test_browser_indicator() -> None:

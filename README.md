@@ -52,7 +52,7 @@ h.div(hx.confirm("Are you sure?", inherited=True))[
 # Some extension attributes are available in ext:
 h.div(
     ext.preload("touchstart"),
-    ext.optimistic("#msg-opt"),
+    ext.pending("#msg-opt"),
     ext.ws(connect="click"),
 )
 ```
