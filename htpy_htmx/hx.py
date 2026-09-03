@@ -47,6 +47,14 @@ def delete(url: str, *, inherited: bool = False) -> dict[str, str]:
     return {f"hx-delete{':inherited' if inherited else ''}": url}
 
 
+def query(url: str, *, inherited: bool = False) -> dict[str, str]:
+    """Issues QUERY request to specified URL.
+
+    https://four.htmx.org/reference/attributes/hx-query
+    """
+    return {f"hx-query{':inherited' if inherited else ''}": url}
+
+
 def trigger_event(
     event: _event,
     filter: str = "",

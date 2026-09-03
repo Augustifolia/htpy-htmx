@@ -32,6 +32,11 @@ def test_delete() -> None:
     assert str(a) == '<div id="div1" hx-delete="/new-div/"></div>'
 
 
+def test_query() -> None:
+    a = h.div("#div1", hx.query("/new-div/"))
+    assert str(a) == '<div id="div1" hx-query="/new-div/"></div>'
+
+
 def test_trigger() -> None:
     a = h.div("#div1", hx.trigger("click"))
     assert str(a) == '<div id="div1" hx-trigger="click"></div>'
