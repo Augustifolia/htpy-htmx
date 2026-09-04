@@ -5,13 +5,16 @@ authors = [ { name = "August Malmdahl", email = "august.malmdahl@gmail.com" } ]
 description = "Helpers for using htmx in htpy"
 requires-python = ">=3.10"
 readme = "README.md"
+license = "MIT"
+license-files = [
+    "LICENCE",
+]
 dependencies = [
     "htpy",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Intended Audience :: Developers",
     "Typing :: Typed",
