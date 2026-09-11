@@ -57,6 +57,7 @@ def query(url: str, *, inherited: bool = False) -> dict[str, str]:
 
 def trigger_event(
     event: _event,
+    *,
     filter: str = "",
     once: bool = False,
     changed: bool = False,
