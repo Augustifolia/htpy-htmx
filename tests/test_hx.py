@@ -50,10 +50,58 @@ def test_trigger_helper() -> None:
     assert a == {"hx-trigger": "keyup[key==Enter] once delay:300ms, click"}
 
 
-# todo: test all attributes to hx-swap
+def test_trigger_helper_all_attributes() -> None:
+    a = hx.trigger(
+        hx.trigger_event(
+            "keyup",
+            filter="key==Enter",
+            once=True,
+            delay="300ms",
+            target="body",
+            capture=True,
+            changed=True,
+            consume=True,
+            passive=True,
+            prevent=True,
+            throttle="500ms",
+            halt=True,
+            stop=True,
+            from_="document",
+        ),
+    )
+    assert a == {
+        "hx-trigger": "keyup[key==Enter] once changed delay:300ms throttle:500ms from:document target:body prevent stop consume halt capture passive"
+    }
+
+
 def test_swap() -> None:
     a = h.div("#div1", hx.swap("innerHTML"))
     assert str(a) == '<div id="div1" hx-swap="innerHTML"></div>'
+
+
+def test_swap_all_attributes() -> None:
+    a = h.div(
+        "#div1",
+        hx.swap(
+            "innerHTML",
+            transition=True,
+            swap="1s",
+            settle="200ms",
+            ignoreTitle=True,
+            scroll="bottom",
+            scrollTarget="#other",
+            show="top",
+            showTarget="#other",
+            focusScroll=True,
+            target="#results",
+            strip=True,
+            swapEmpty=True,
+        ),
+    )
+    assert (
+        str(a)
+        == '<div id="div1" hx-swap="innerHTML transition:true swap:1s settle:200ms ignoreTitle:true scroll:bottom scrollTarget:#other show:top showTarget:#other focusScroll:true target:#results strip:true swapEmpty:true"></div>'
+    )
 
 
 def test_morph_skip() -> None:
@@ -108,6 +156,10 @@ def test_vals_js() -> None:
     )
 
 
+def test_hx_js_str() -> None:
+    assert str(hx.JS("hello world")) == "hello world"
+
+
 def test_include() -> None:
     a = h.div("#div1", hx.include("[name='email']"))
     assert str(a) == '<div id="div1" hx-include="[name=&#39;email&#39;]"></div>'
@@ -116,6 +168,11 @@ def test_include() -> None:
 def test_swap_oob() -> None:
     a = h.div("#div1", hx.swap_oob(True))
     assert str(a) == '<div id="div1" hx-swap-oob="true"></div>'
+
+
+def test_swap_oob_long_form() -> None:
+    a = h.div("#div1", hx.swap_oob("append", "#div1"))
+    assert str(a) == '<div id="div1" hx-swap-oob="append:#div1"></div>'
 
 
 def test_select_oob() -> None:
@@ -191,7 +248,7 @@ def test_disable() -> None:
 
 def test_ignore() -> None:
     a = h.div("#div1", hx.ignore())
-    assert str(a) == '<div id="div1" hx-ignore=""></div>'
+    assert str(a) == '<div id="div1" hx-ignore></div>'
 
 
 def test_preserve() -> None:
@@ -199,10 +256,28 @@ def test_preserve() -> None:
     assert str(a) == '<div id="div1" hx-preserve="true"></div>'
 
 
-# todo: test all attributes to hx-status
 def test_status() -> None:
     a = h.div("#div1", hx.status(404, swap="none"))
     assert str(a) == '<div id="div1" hx-status:404="swap:none"></div>'
+
+
+def test_status_all_attributes() -> None:
+    a = h.div(
+        "#div1",
+        hx.status(
+            "5xx",
+            swap="append",
+            target="#div1",
+            select="#some-content",
+            push=True,
+            replace=True,
+            transition=True,
+        ),
+    )
+    assert (
+        str(a)
+        == '<div id="div1" hx-status:5xx="swap:append target:#div1 select:#some-content push:true replace:true transition:true"></div>'
+    )
 
 
 def test_status_string() -> None:
@@ -222,9 +297,28 @@ def test_method() -> None:
 
 def test_config() -> None:
     a = h.div("#div1", hx.config(validate=True))
-    assert str(a) == '<div id="div1" hx-config="{&#34;validate&#34;: true}"></div>'
+    assert str(a) == '<div id="div1" hx-config="validate:true"></div>'
+
+
+def test_config_all_options() -> None:
+    a = h.div(
+        "#div1",
+        hx.config(
+            timeout="1s",
+            credentials="same-origin",
+            cache="default",
+            redirect="follow",
+            referrer="no-referrer",
+            integrity="sha384",
+            validate=True,
+        ),
+    )
+    assert (
+        str(a)
+        == '<div id="div1" hx-config="timeout:1s credentials:same-origin cache:default redirect:follow referrer:no-referrer integrity:sha384 validate:true"></div>'
+    )
 
 
 def test_history_elt() -> None:
     a = h.div("#div1", hx.history_elt())
-    assert str(a) == '<div id="div1" hx-history-elt=""></div>'
+    assert str(a) == '<div id="div1" hx-history-elt></div>'

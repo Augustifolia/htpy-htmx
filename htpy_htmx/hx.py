@@ -213,7 +213,7 @@ class JS:
         return f"{JS.start}{self.value}{JS.end}"
 
     def __str__(self) -> str:
-        return f"JS({self.value})"
+        return self.value
 
 
 class _HTMXJSONEncoder(json.JSONEncoder):
@@ -407,12 +407,12 @@ def disable(*selector: _selector, merge: bool = False, inherited: bool = False) 
     }
 
 
-def ignore(*, inherited: bool = False) -> dict[str, str]:
+def ignore(*, inherited: bool = False) -> dict[str, bool]:
     """Disables htmx processing for element.
 
     https://four.htmx.org/reference/attributes/hx-ignore
     """
-    return {f"hx-ignore{':inherited' if inherited else ''}": ""}
+    return {f"hx-ignore{':inherited' if inherited else ''}": True}
 
 
 def preserve(*, inherited: bool = False) -> dict[str, str]:
@@ -446,11 +446,15 @@ def status(
     if select:
         text += f" select:{select}"
     if push != "":
+        if isinstance(push, bool):
+            push = str(push).lower()
         text += f" push:{push}"
     if replace != "":
+        if isinstance(replace, bool):
+            replace = str(replace).lower()
         text += f" replace:{replace}"
     if transition is not None:
-        text += f" transition:{transition}"
+        text += f" transition:{str(transition).lower()}"
     return {f"hx-status:{status_code}{':inherited' if inherited else ''}": text}
 
 
@@ -474,11 +478,11 @@ def method(
 
 def config(
     *,
-    timeout: int | None = None,
-    credentials: str = "",
-    cache: str = "",
-    redirect: str = "",
-    referrer: str = "",
+    timeout: str = "",
+    credentials: Literal["omit", "same-origin", "include"] | str = "",
+    cache: Literal["default", "no-cache", "reload"] | str = "",
+    redirect: Literal["follow", "error", "manual"] | str = "",
+    referrer: Literal["no-referrer"] | str = "",
     integrity: str = "",
     validate: bool | None = None,
     append: bool = False,
@@ -488,8 +492,8 @@ def config(
 
     https://four.htmx.org/reference/attributes/hx-config
     """
-    data: dict[str, int | str | bool] = {}
-    if timeout is not None:
+    data: dict[str, str | bool] = {}
+    if timeout:
         data["timeout"] = timeout
     if credentials:
         data["credentials"] = credentials
@@ -502,17 +506,14 @@ def config(
     if integrity:
         data["integrity"] = integrity
     if validate is not None:
-        data["validate"] = validate
-    return {
-        f"hx-config{':append' if append else ''}{':inherited' if inherited else ''}": json.dumps(
-            data
-        )
-    }
+        data["validate"] = str(validate).lower()
+    config_ = " ".join([f"{key}:{value}" for key, value in data.items()])
+    return {f"hx-config{':append' if append else ''}{':inherited' if inherited else ''}": config_}
 
 
-def history_elt(*, inherited: bool = False) -> dict[str, str]:
+def history_elt(*, inherited: bool = False) -> dict[str, bool]:
     """Marks element to swap on history restore.
 
     https://four.htmx.org/reference/attributes/hx-history-elt
     """
-    return {f"hx-history-elt{':inherited' if inherited else ''}": ""}
+    return {f"hx-history-elt{':inherited' if inherited else ''}": True}

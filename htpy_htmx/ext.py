@@ -29,16 +29,18 @@ def sse(*, connect: _event = "", close: _event = "", inherited: bool = False) ->
     return data
 
 
-def ws(*, connect: _event = "", send: bool = False, inherited: bool = False) -> dict[str, str]:
+def ws(
+    *, connect: _event = "", send: bool = False, inherited: bool = False
+) -> dict[str, str | bool]:
     """Stream HTML and send data over WebSockets.
 
     https://four.htmx.org/extensions/hx-ws
     """
-    data: dict[str, str] = {}
+    data: dict[str, str | bool] = {}
     if connect:
         data[f"hx-ws:connect{':inherited' if inherited else ''}"] = connect
     if send:
-        data[f"hx-ws:send{':inherited' if inherited else ''}"] = ""
+        data[f"hx-ws:send{':inherited' if inherited else ''}"] = True
     return data
 
 

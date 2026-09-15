@@ -15,9 +15,19 @@ def test_sse() -> None:
     assert str(a) == '<div id="div1" hx-sse:connect="/some-url"></div>'
 
 
+def test_sse_close() -> None:
+    a = h.div("#div1", ext.sse(close="click"))
+    assert str(a) == '<div id="div1" hx-sse:close="click"></div>'
+
+
 def test_ws() -> None:
     a = h.div("#div1", ext.ws(connect="focus"))
     assert str(a) == '<div id="div1" hx-ws:connect="focus"></div>'
+
+
+def test_ws_send() -> None:
+    a = h.div("#div1", ext.ws(send=True))
+    assert str(a) == '<div id="div1" hx-ws:send></div>'
 
 
 def test_live() -> None:
