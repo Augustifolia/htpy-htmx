@@ -220,7 +220,6 @@ class _HTMXJSONEncoder(json.JSONEncoder):
     def default(self, o: Any) -> Any:
         if isinstance(o, JS):
             return repr(o)
-            # Let the base class default method raise the TypeError
         return super().default(o)
 
     def encode(self, o: Any) -> str:

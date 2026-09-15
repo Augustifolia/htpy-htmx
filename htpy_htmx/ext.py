@@ -115,7 +115,6 @@ def head(
 def targets(*selector: _selector, inherited: bool = False) -> dict[str, str]:
     """Target many elements.
 
-    Requires the hx-targets extension
     https://four.htmx.org/extensions/hx-targets
     """
     return {f"hx-targets{':inherited' if inherited else ''}": ", ".join(selector)}
