@@ -479,7 +479,9 @@ def config(
     *,
     timeout: str = "",
     credentials: Literal["omit", "same-origin", "include"] | str = "",
-    cache: Literal["default", "no-cache", "reload"] | str = "",
+    cache: (
+        Literal["default", "no-store", "no-cache", "reload", "force-cache", "only-if-cached"] | str
+    ) = "",
     redirect: Literal["follow", "error", "manual"] | str = "",
     referrer: Literal["no-referrer"] | str = "",
     integrity: str = "",
