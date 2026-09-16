@@ -466,7 +466,7 @@ def action(url: str, *, inherited: bool = False) -> dict[str, str]:
 
 
 def method(
-    text: Literal["get", "post", "put", "patch", "delete"], *, inherited: bool = False
+    text: Literal["get", "post", "put", "patch", "delete", "query"], *, inherited: bool = False
 ) -> dict[str, str]:
     """Specifies HTTP method for request.
 
