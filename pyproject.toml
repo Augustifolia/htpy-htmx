@@ -3,7 +3,7 @@ name = "htpy-htmx"
 version = "0.1.2"
 authors = [ { name = "August Malmdahl", email = "august.malmdahl@gmail.com" } ]
 description = "Helpers for using htmx in htpy"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 license-files = [

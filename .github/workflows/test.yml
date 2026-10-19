@@ -10,8 +10,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: pytest (3.10)
-            python: "3.10"
           - name: pytest (3.11)
             python: "3.11"
           - name: pytest (3.12)
@@ -20,6 +18,8 @@ jobs:
             python: "3.13"
           - name: pytest (3.14)
             python: "3.14"
+          - name: pytest (3.15)
+            python: "3.15"
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     steps:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          python-version: "3.10"
+          python-version: "3.11"
       - run: uv sync
       - run: uv run mypy .
 
@@ -47,6 +47,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          python-version: "3.10"
+          python-version: "3.11"
       - run: uv sync
       - run: uv run black --check .
