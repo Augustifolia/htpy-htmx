@@ -1,4 +1,14 @@
-from typing import TypeAlias, Literal
+import sys
+from typing import LiteralString, TypeAlias, Literal
+
+if sys.version_info[1] >= 14:
+    from string.templatelib import Template
+
+    _js_string: TypeAlias = LiteralString | Template
+
+else:
+    _js_string: TypeAlias = LiteralString
+
 
 _swap_style: TypeAlias = (
     str  # This allows extensions to add new swap_styles (like upsert and download)

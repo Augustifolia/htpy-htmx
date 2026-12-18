@@ -2,7 +2,23 @@ from __future__ import annotations
 import json
 from typing import Literal, Any, overload
 from htpy import Element
-from ._types import _swap_style, _selector, _event, _htmx_events
+
+from ._types import _swap_style, _selector, _event, _htmx_events, _js_string
+
+
+def _escape_js_string(js: _js_string) -> str:
+    if isinstance(js, str):
+        return str(js)
+
+    new_str = ""
+    for item in js:
+        if isinstance(item, str):
+            new_str += item
+        else:
+            new_str += item.value  # TODO: Add escaping of dangerous input
+
+    return new_str
+
 
 partial = Element("hx-partial")
 
@@ -191,13 +207,17 @@ def select(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
 
 
 def on(
-    event: _event | _htmx_events = "", js: str = "", *, inherited: bool = False
+    event: _event | _htmx_events = "", js: _js_string = "", *, inherited: bool = False
 ) -> dict[str, str]:
     """Runs inline JavaScript when event fires.
 
     https://four.htmx.org/reference/attributes/hx-on
     """
-    return {f"hx-on{':' + event if event else ''}{':inherited' if inherited else ''}": js}
+    return {
+        f"hx-on{':' + event if event else ''}{':inherited' if inherited else ''}": _escape_js_string(
+            js
+        )
+    }
 
 
 class JS:
@@ -206,14 +226,14 @@ class JS:
     start = "HXJS-start:"
     end = ":HXJS-end"
 
-    def __init__(self, value: str) -> None:
+    def __init__(self, value: _js_string) -> None:
         self.value = value
 
     def __repr__(self) -> str:
         return f"{JS.start}{self.value}{JS.end}"
 
     def __str__(self) -> str:
-        return self.value
+        return _escape_js_string(self.value)
 
 
 class _HTMXJSONEncoder(json.JSONEncoder):

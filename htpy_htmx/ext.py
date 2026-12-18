@@ -1,6 +1,8 @@
 from __future__ import annotations
 from typing import Literal
-from ._types import _selector, _event
+
+from .hx import _escape_js_string
+from ._types import _selector, _event, _js_string
 
 
 def multipart(*, connect: str, close: _event, inherited: bool = False) -> dict[str, str]:
@@ -44,12 +46,14 @@ def ws(
     return data
 
 
-def live(attribute: str, expression: str, *, inherited: bool = False) -> dict[str, str]:
+def live(attribute: str, expression: _js_string, *, inherited: bool = False) -> dict[str, str]:
     """Add reactive bindings to HTML.
 
     https://four.htmx.org/extensions/hx-live
     """
-    return {f"hx-live:{attribute}{':inherited' if inherited else ''}": expression}
+    return {
+        f"hx-live:{attribute}{':inherited' if inherited else ''}": _escape_js_string(expression)
+    }
 
 
 def pending(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
