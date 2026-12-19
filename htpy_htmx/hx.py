@@ -230,7 +230,7 @@ class JS:
         self.value = value
 
     def __repr__(self) -> str:
-        return f"{JS.start}{self.value}{JS.end}"
+        return f"{JS.start}{_escape_js_string(self.value)}{JS.end}"
 
     def __str__(self) -> str:
         return _escape_js_string(self.value)
