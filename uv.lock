@@ -436,15 +436,11 @@ wheels = [
 
 [[package]]
 name = "htpy"
-version = "26.5.1"
-source = { registry = "https://pypi.org/simple" }
+version = "26.12.2.dev3+gf68834bc3"
+source = { git = "https://github.com/pelme/htpy.git?rev=f68834bc397ba6426d4221df462ea60c43a43749#f68834bc397ba6426d4221df462ea60c43a43749" }
 dependencies = [
     { name = "markupsafe" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d3/18/48b0fe5f7b23c8bb0b45b09c306f511417fee74afc49a0765178d6dcbac2/htpy-26.5.1.tar.gz", hash = "sha256:43a365c1fc670094da781b923883019339cec031397d61d5fe5f8e2f2278b63e", size = 292049, upload-time = "2026-05-22T08:31:31.387Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/68/ad12d6519ccc48852ebb1effbe5a160ff21d7b48c484d0dae6fd173f6d22/htpy-26.5.1-py3-none-any.whl", hash = "sha256:148566db9d720c897baa5832e2a496954ce317ab06ef49a103b44f8a15322c3b", size = 21428, upload-time = "2026-05-22T08:31:30.153Z" },
 ]
 
 [[package]]
@@ -467,7 +463,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "htpy" }]
+requires-dist = [{ name = "htpy", git = "https://github.com/pelme/htpy.git?rev=f68834bc397ba6426d4221df462ea60c43a43749" }]
 
 [package.metadata.requires-dev]
 dev = [

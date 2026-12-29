@@ -61,3 +61,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["htpy_htmx"]
+
+[tool.uv.sources]
+htpy = { git = "https://github.com/pelme/htpy.git", rev="f68834bc397ba6426d4221df462ea60c43a43749" }

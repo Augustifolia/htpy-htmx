@@ -3,6 +3,7 @@ from typing import Literal
 
 from .hx import _escape_js_string
 from ._types import _selector, _event, _js_string
+from htpy_htmx._utils import _HtmxAttrs
 
 
 def multipart(*, connect: str, close: _event, inherited: bool = False) -> dict[str, str]:
@@ -51,9 +52,9 @@ def live(attribute: str, expression: _js_string, *, inherited: bool = False) -> 
 
     https://four.htmx.org/extensions/hx-live
     """
-    return {
-        f"hx-live:{attribute}{':inherited' if inherited else ''}": _escape_js_string(expression)
-    }
+    return _HtmxAttrs(
+        {f"hx-live:{attribute}{':inherited' if inherited else ''}": _escape_js_string(expression)}
+    )
 
 
 def pending(selector: _selector, *, inherited: bool = False) -> dict[str, str]:

@@ -4,6 +4,7 @@ from typing import Literal, Any, overload
 from htpy import Element
 
 from ._types import _swap_style, _selector, _event, _htmx_events, _js_string
+from htpy_htmx._utils import _HtmxAttrs
 
 
 def _escape_js_string(js: _js_string) -> str:
@@ -213,11 +214,13 @@ def on(
 
     https://four.htmx.org/reference/attributes/hx-on
     """
-    return {
-        f"hx-on{':' + event if event else ''}{':inherited' if inherited else ''}": _escape_js_string(
-            js
-        )
-    }
+    return _HtmxAttrs(
+        {
+            f"hx-on{':' + event if event else ''}{':inherited' if inherited else ''}": _escape_js_string(
+                js
+            )
+        }
+    )
 
 
 class JS:
@@ -256,9 +259,11 @@ def vals(
     https://four.htmx.org/reference/attributes/hx-vals
     """
     data_string = json.dumps(data, cls=_HTMXJSONEncoder)
-    return {
-        f"hx-vals{':append' if append else ''}{':inherited' if inherited else ''}": f"{'js:' if js else ''}{data_string}"
-    }
+    return _HtmxAttrs(
+        {
+            f"hx-vals{':append' if append else ''}{':inherited' if inherited else ''}": f"{'js:' if js else ''}{data_string}"
+        }
+    )
 
 
 def include(
@@ -316,9 +321,11 @@ def headers(data: dict[str, Any], *, js: bool = False, inherited: bool = False) 
 
     https://four.htmx.org/reference/attributes/hx-headers
     """
-    return {
-        f"hx-headers{':inherited' if inherited else ''}": f"{'js:' if js else ''}{json.dumps(data, cls=_HTMXJSONEncoder)}"
-    }
+    return _HtmxAttrs(
+        {
+            f"hx-headers{':inherited' if inherited else ''}": f"{'js:' if js else ''}{json.dumps(data, cls=_HTMXJSONEncoder)}"
+        }
+    )
 
 
 def encoding(
