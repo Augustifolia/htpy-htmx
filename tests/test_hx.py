@@ -253,7 +253,7 @@ def test_ignore() -> None:
 
 def test_preserve() -> None:
     a = h.div("#div1", hx.preserve())
-    assert str(a) == '<div id="div1" hx-preserve="true"></div>'
+    assert str(a) == '<div id="div1" hx-preserve></div>'
 
 
 def test_status() -> None:

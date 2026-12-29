@@ -10,7 +10,20 @@ partial = Element("hx-partial")
 def get(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues GET request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-get
+    Args:
+        url: The url to issue a get request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.get("some-url/"))
+    <div hx-get="some-url/"></div>
+
+    >>> h.div(hx.get("some-url/", inherited=True))
+    <div hx-get:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-get in htmx documentation](https://four.htmx.org/reference/attributes/hx-get)
     """
     return {f"hx-get{':inherited' if inherited else ''}": url}
 
@@ -18,7 +31,20 @@ def get(url: str, *, inherited: bool = False) -> dict[str, str]:
 def post(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues POST request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-post
+    Args:
+        url: The url to issue a post request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.post("some-url/"))
+    <div hx-post="some-url/"></div>
+
+    >>> h.div(hx.post("some-url/", inherited=True))
+    <div hx-post:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-post in htmx documentation](https://four.htmx.org/reference/attributes/hx-post)
     """
     return {f"hx-post{':inherited' if inherited else ''}": url}
 
@@ -26,7 +52,20 @@ def post(url: str, *, inherited: bool = False) -> dict[str, str]:
 def put(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues PUT request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-put
+    Args:
+        url: The url to issue a put request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.put("some-url/"))
+    <div hx-put="some-url/"></div>
+
+    >>> h.div(hx.put("some-url/", inherited=True))
+    <div hx-put:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-put in htmx documentation](https://four.htmx.org/reference/attributes/hx-put)
     """
     return {f"hx-put{':inherited' if inherited else ''}": url}
 
@@ -34,7 +73,20 @@ def put(url: str, *, inherited: bool = False) -> dict[str, str]:
 def patch(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues PATCH request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-patch
+    Args:
+        url: The url to issue a patch request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.patch("some-url/"))
+    <div hx-patch="some-url/"></div>
+
+    >>> h.div(hx.patch("some-url/", inherited=True))
+    <div hx-patch:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-patch in htmx documentation](https://four.htmx.org/reference/attributes/hx-patch)
     """
     return {f"hx-patch{':inherited' if inherited else ''}": url}
 
@@ -42,7 +94,20 @@ def patch(url: str, *, inherited: bool = False) -> dict[str, str]:
 def delete(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues DELETE request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-delete
+    Args:
+        url: The url to issue a delete request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.delete("some-url/"))
+    <div hx-delete="some-url/"></div>
+
+    >>> h.div(hx.delete("some-url/", inherited=True))
+    <div hx-delete:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-delete in htmx documentation](https://four.htmx.org/reference/attributes/hx-delete)
     """
     return {f"hx-delete{':inherited' if inherited else ''}": url}
 
@@ -50,7 +115,20 @@ def delete(url: str, *, inherited: bool = False) -> dict[str, str]:
 def query(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Issues QUERY request to specified URL.
 
-    https://four.htmx.org/reference/attributes/hx-query
+    Args:
+        url: The url to issue a query request to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.query("some-url/"))
+    <div hx-query="some-url/"></div>
+
+    >>> h.div(hx.query("some-url/", inherited=True))
+    <div hx-query:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-query in htmx documentation](https://four.htmx.org/reference/attributes/hx-query)
     """
     return {f"hx-query{':inherited' if inherited else ''}": url}
 
@@ -74,8 +152,11 @@ def trigger_event(
 ) -> str:
     """Helper function to generate event syntax for hx-trigger.
 
-    Usage:
-        hx.trigger(hx.trigger_event("keyup", filter="key==Enter"), "click")
+    Examples:
+
+    >>> h.div(hx.trigger(hx.trigger_event("keyup", filter="key==Enter"), "click"))
+    <div hx-trigger="keyup[key==Enter], click"></div>
+
     """
     text: str = event
     if filter:
@@ -110,7 +191,20 @@ def trigger_event(
 def trigger(*event: _event, inherited: bool = False) -> dict[str, str]:
     """Controls when element issues requests.
 
-    https://four.htmx.org/reference/attributes/hx-trigger
+    Args:
+        event: A number of positional arguments with the events as strings.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.trigger("click"))
+    <div hx-trigger="click"></div>
+
+    >>> h.div(hx.trigger("click, keyup[key=='Enter']"))
+    <div hx-trigger="click, keyup[key==&#39;Enter&#39;]"></div>
+
+    See Also:
+        [view hx-trigger in htmx documentation](https://four.htmx.org/reference/attributes/hx-trigger)
     """
     return {f"hx-trigger{':inherited' if inherited else ''}": ", ".join(event)}
 
@@ -177,7 +271,20 @@ def morph_skip_children(*, inherited: bool = False) -> dict[str, bool]:
 def target(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
     """Controls where response is inserted.
 
-    https://four.htmx.org/reference/attributes/hx-target
+    Args:
+        selector: An extended CSS selector.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.target("#some-button"))
+    <div hx-target="#some-button"></div>
+
+    >>> h.div(hx.target("closest form"))
+    <div hx-target="closest form"></div>
+
+    See Also:
+        [view hx-target in htmx documentation](https://four.htmx.org/reference/attributes/hx-target)
     """
     return {f"hx-target{':inherited' if inherited else ''}": selector}
 
@@ -185,7 +292,17 @@ def target(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
 def select(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
     """Controls which response part is inserted.
 
-    https://four.htmx.org/reference/attributes/hx-select
+    Args:
+        selector: An CSS selector matched against the response.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.select("#some-button"))
+    <div hx-select="#some-button"></div>
+
+    See Also:
+        [view hx-select in htmx documentation](https://four.htmx.org/reference/attributes/hx-select)
     """
     return {f"hx-select{':inherited' if inherited else ''}": selector}
 
@@ -194,6 +311,18 @@ def on(
     event: _event | _htmx_events = "", js: str = "", *, inherited: bool = False
 ) -> dict[str, str]:
     """Runs inline JavaScript when event fires.
+
+    Args:
+        selector: An CSS selector matched against the response.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.select("#some-button"))
+    <div hx-select="#some-button"></div>
+
+    See Also:
+        [view hx-select in htmx documentation](https://four.htmx.org/reference/attributes/hx-select)
 
     https://four.htmx.org/reference/attributes/hx-on
     """
@@ -414,12 +543,24 @@ def ignore(*, inherited: bool = False) -> dict[str, bool]:
     return {f"hx-ignore{':inherited' if inherited else ''}": True}
 
 
-def preserve(*, inherited: bool = False) -> dict[str, str]:
+def preserve(*, inherited: bool = False) -> dict[str, bool]:
     """Preserves element during swaps.
 
-    https://four.htmx.org/reference/attributes/hx-preserve
+    Args:
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.preserve())
+    <div hx-preserve></div>
+
+    >>> h.div(hx.preserve(inherited=True))
+    <div hx-preserve:inherited></div>
+
+    See Also:
+        [view hx-preserve in htmx documentation](https://four.htmx.org/reference/attributes/hx-preserve)
     """
-    return {f"hx-preserve{':inherited' if inherited else ''}": "true"}
+    return {f"hx-preserve{':inherited' if inherited else ''}": True}
 
 
 def status(
@@ -460,7 +601,20 @@ def status(
 def action(url: str, *, inherited: bool = False) -> dict[str, str]:
     """Specifies URL to receive request.
 
-    https://four.htmx.org/reference/attributes/hx-action
+    Args:
+        url: The url to issue requests to.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.action("some-url/"))
+    <div hx-action="some-url/"></div>
+
+    >>> h.div(hx.action("some-url/", inherited=True))
+    <div hx-action:inherited="some-url/"></div>
+
+    See Also:
+        [view hx-action in htmx documentation](https://four.htmx.org/reference/attributes/hx-action)
     """
     return {f"hx-action{':inherited' if inherited else ''}": url}
 
@@ -470,7 +624,20 @@ def method(
 ) -> dict[str, str]:
     """Specifies HTTP method for request.
 
-    https://four.htmx.org/reference/attributes/hx-method
+    Args:
+        text: The http method to use.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.method("get"))
+    <div hx-method="get"></div>
+
+    >>> h.div(hx.method("get", inherited=True))
+    <div hx-method:inherited="get"></div>
+
+    See Also:
+        [view hx-method in htmx documentation](https://four.htmx.org/reference/attributes/hx-method)
     """
     return {f"hx-method{':inherited' if inherited else ''}": text}
 
@@ -515,6 +682,18 @@ def config(
 def history_elt(*, inherited: bool = False) -> dict[str, bool]:
     """Marks element to swap on history restore.
 
-    https://four.htmx.org/reference/attributes/hx-history-elt
+    Args:
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.history_elt())
+    <div hx-history-elt></div>
+
+    >>> h.div(hx.history_elt(inherited=True))
+    <div hx-history-elt:inherited></div>
+
+    See Also:
+        [view hx-history-elt in htmx documentation](https://four.htmx.org/reference/attributes/hx-history-elt)
     """
     return {f"hx-history-elt{':inherited' if inherited else ''}": True}
