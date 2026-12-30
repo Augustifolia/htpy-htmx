@@ -3,6 +3,7 @@ from typing import Literal
 from ._types import _selector, _event
 
 
+# TODO: document better
 def multipart(*, connect: str, close: _event, inherited: bool = False) -> dict[str, str]:
     """Stream HTML with multipart/mixed.
 

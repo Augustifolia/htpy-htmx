@@ -77,6 +77,21 @@ def format_docstring(func: FunctionType) -> str:
     section = None
     example_lines: list[str] = []
 
+    admoniums = (
+        "Note",
+        "Abstract",
+        "Info",
+        "Tip",
+        "Success",
+        "Question",
+        "Warning",
+        "Failure",
+        "Danger",
+        "Bug",
+        "Example",
+        "Quote",
+    )
+
     for line in lines:
         stripped = line.strip()
 
@@ -132,6 +147,9 @@ def format_docstring(func: FunctionType) -> str:
             if stripped:
                 result.append(f"- {stripped}")
             continue
+
+        for admonium in admoniums:
+            line = line.replace(f"{admonium}:", f"!!! {admonium}")
 
         result.append(line)
 

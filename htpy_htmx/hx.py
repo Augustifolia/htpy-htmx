@@ -133,6 +133,7 @@ def query(url: str, *, inherited: bool = False) -> dict[str, str]:
     return {f"hx-query{':inherited' if inherited else ''}": url}
 
 
+# TODO: document better
 def trigger_event(
     event: _event,
     *,
@@ -209,6 +210,7 @@ def trigger(*event: _event, inherited: bool = False) -> dict[str, str]:
     return {f"hx-trigger{':inherited' if inherited else ''}": ", ".join(event)}
 
 
+# TODO: document better
 def swap(
     style: _swap_style,
     *,
@@ -258,11 +260,13 @@ def swap(
     return {f"hx-swap{':inherited' if inherited else ''}": text}
 
 
+# TODO: document better
 def morph_skip(*, inherited: bool = False) -> dict[str, bool]:
     """Skip morphing with attributes and children"""
     return {f"hx-morph-skip{':inherited' if inherited else ''}": True}
 
 
+# TODO: document better
 def morph_skip_children(*, inherited: bool = False) -> dict[str, bool]:
     """Skip morphing with children only; attributes still morph"""
     return {f"hx-morph-skip-children{':inherited' if inherited else ''}": True}
@@ -272,7 +276,7 @@ def target(selector: _selector, *, inherited: bool = False) -> dict[str, str]:
     """Controls where response is inserted.
 
     Args:
-        selector: An extended CSS selector.
+        selector: An [extended CSS selector](https://four.htmx.org/docs/#targeting-with-extended-selectors).
         inherited: Pass inherited=True to enable inheritance for this attribute.
 
     Examples:
@@ -362,7 +366,25 @@ def vals(
 ) -> dict[str, str]:
     """Adds values to request parameters.
 
-    https://four.htmx.org/reference/attributes/hx-vals
+    Note:
+        The output will be escaped to prevent javascript from being injected.
+        To use javascript expressions, wrap your data in `hx.JS()` and pass js=True.
+
+    Args:
+        data: A json-serializable dict of data.
+        append: You can use append=True to inherit parent values for inclusion and add additional values.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.vals({"some-data": [1, 2, 3], "title": "Home"}))
+    <div hx-vals="{&#34;some-data&#34;: [1, 2, 3], &#34;title&#34;: &#34;Home&#34;}"></div>
+
+    >>> h.div(hx.vals({"some-data": [1, 2, 3], "title": hx.JS("get_title()")}, js=True))
+    <div hx-vals="js:{&#34;some-data&#34;: [1, 2, 3], &#34;title&#34;: get_title()}"></div>
+
+    See Also:
+        [view hx-vals in htmx documentation](https://four.htmx.org/reference/attributes/hx-vals)
     """
     data_string = json.dumps(data, cls=_HTMXJSONEncoder)
     return {
@@ -375,17 +397,48 @@ def include(
 ) -> dict[str, str]:
     """Includes additional element values in request.
 
-    https://four.htmx.org/reference/attributes/hx-include
+    Args:
+        selector: An [extended CSS selector](https://four.htmx.org/docs/#targeting-with-extended-selectors).
+        append: You can use append=True to inherit parent values for inclusion and add additional values.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.include("#some-div"))
+    <div hx-include="#some-div"></div>
+
+    >>> h.div(hx.include("#some-div", append=True))
+    <div hx-include:append="#some-div"></div>
+
+    See Also:
+        [view hx-include in htmx documentation](https://four.htmx.org/reference/attributes/hx-include)
     """
     return {f"hx-include{':append' if append else ''}{':inherited' if inherited else ''}": selector}
 
 
 def swap_oob(
-    swap_style: _swap_style | bool = True, selector: _selector = "", *, inherited: bool = False
+    swap_style: _swap_style | bool = True, selector: str = "", *, inherited: bool = False
 ) -> dict[str, str]:
     """Marks response elements to swap into page by ID.
 
-    https://four.htmx.org/reference/attributes/hx-swap-oob
+    Args:
+        swap_style: What swap style to use (i.e. innerHTML, outerHTMl, innerMorph ...).
+        selector: A CSS selector.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.swap_oob(True))
+    <div hx-swap-oob="true"></div>
+
+    >>> h.div(hx.swap_oob("innerHTML"))
+    <div hx-swap-oob="innerHTML"></div>
+
+    >>> h.div(hx.swap_oob("innerHTML", "#some-div"))
+    <div hx-swap-oob="innerHTML:#some-div"></div>
+
+    See Also:
+        [view hx-swap-oob in htmx documentation](https://four.htmx.org/reference/attributes/hx-swap-oob)
     """
     if isinstance(swap_style, bool):
         style: str = str(swap_style).lower()
@@ -399,7 +452,17 @@ def swap_oob(
 def select_oob(*selector: str, inherited: bool = False) -> dict[str, str]:
     """Picks response elements to swap into page by ID.
 
-    https://four.htmx.org/reference/attributes/hx-select-oob
+    Args:
+        selector: A CSS selector.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.select_oob("#some-div"))
+    <div hx-select-oob="#some-div"></div>
+
+    See Also:
+        [view hx-select-oob in htmx documentation](https://four.htmx.org/reference/attributes/hx-select-oob)
     """
     return {f"hx-select-oob{':inherited' if inherited else ''}": ", ".join(selector)}
 
@@ -407,7 +470,20 @@ def select_oob(*selector: str, inherited: bool = False) -> dict[str, str]:
 def push_url(push: bool = True, *, inherited: bool = False) -> dict[str, str]:
     """Pushes URL into browser history.
 
-    https://four.htmx.org/reference/attributes/hx-push-url
+    Args:
+        replace: Whether url should be pushed.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.push_url())
+    <div hx-push-url="true"></div>
+
+    >>> h.div(hx.push_url(False))
+    <div hx-push-url="false"></div>
+
+    See Also:
+        [view hx-push-url in htmx documentation](https://four.htmx.org/reference/attributes/hx-push-url)
     """
     return {f"hx-push-url{':inherited' if inherited else ''}": str(push).lower()}
 
@@ -415,7 +491,20 @@ def push_url(push: bool = True, *, inherited: bool = False) -> dict[str, str]:
 def replace_url(replace: bool = True, *, inherited: bool = False) -> dict[str, str]:
     """Replaces current URL in browser history.
 
-    https://four.htmx.org/reference/attributes/hx-replace-url
+    Args:
+        replace: Whether url should be replaced.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.replace_url())
+    <div hx-replace-url="true"></div>
+
+    >>> h.div(hx.replace_url(False))
+    <div hx-replace-url="false"></div>
+
+    See Also:
+        [view hx-replace-url in htmx documentation](https://four.htmx.org/reference/attributes/hx-replace-url)
     """
     return {f"hx-replace-url{':inherited' if inherited else ''}": str(replace).lower()}
 
@@ -423,7 +512,25 @@ def replace_url(replace: bool = True, *, inherited: bool = False) -> dict[str, s
 def headers(data: dict[str, Any], *, js: bool = False, inherited: bool = False) -> dict[str, str]:
     """Adds custom headers to request.
 
-    https://four.htmx.org/reference/attributes/hx-headers
+    Note:
+        The output will be escaped to prevent javascript from being injected.
+        To use javascript expressions, wrap your data in `hx.JS()` and pass js=True.
+
+    Args:
+        data: dict of the headers to add.
+        js: If you wish for hx-headers to evaluate the values given, you can pass js=True.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.headers({"myHeader": "My Value"}))
+    <div hx-headers="{&#34;myHeader&#34;: &#34;My Value&#34;}"></div>
+
+    >>> h.div(hx.headers({"X-CSRF-Token": hx.JS("getCsrfToken()")}, js=True, inherited=True))
+    <div hx-headers:inherited="js:{&#34;X-CSRF-Token&#34;: getCsrfToken()}"></div>
+
+    See Also:
+        [view hx-headers in htmx documentation](https://four.htmx.org/reference/attributes/hx-headers)
     """
     return {
         f"hx-headers{':inherited' if inherited else ''}": f"{'js:' if js else ''}{json.dumps(data, cls=_HTMXJSONEncoder)}"
@@ -437,7 +544,20 @@ def encoding(
 ) -> dict[str, str]:
     """Sets request encoding type.
 
-    https://four.htmx.org/reference/attributes/hx-encoding
+    Args:
+        encoding_string: The request encoding to use.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.encoding("application/x-www-form-urlencoded"))
+    <div hx-encoding="application/x-www-form-urlencoded"></div>
+
+    >>> h.div(hx.encoding("application/x-www-form-urlencoded", inherited=True))
+    <div hx-encoding:inherited="application/x-www-form-urlencoded"></div>
+
+    See Also:
+        [view hx-encoding in htmx documentation](https://four.htmx.org/reference/attributes/hx-encoding)
     """
     return {f"hx-encoding{':inherited' if inherited else ''}": encoding_string}
 
@@ -447,7 +567,21 @@ def indicator(
 ) -> dict[str, str]:
     """Specifies loading indicator element.
 
-    https://four.htmx.org/reference/attributes/hx-indicator
+    Args:
+        selector: A CSS selector.
+        append: Use append=True to keep parent indicators and add more selectors (the parent must expose its value with inherited=True).
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.indicator("#spinner"))
+    <div hx-indicator="#spinner"></div>
+
+    >>> h.div(hx.indicator("#spinner", append=True))
+    <div hx-indicator:append="#spinner"></div>
+
+    See Also:
+        [view hx-indicator in htmx documentation](https://four.htmx.org/reference/attributes/hx-indicator)
     """
     return {
         f"hx-indicator{':append' if append else ''}{':inherited' if inherited else ''}": selector
@@ -470,6 +604,7 @@ def boost(
     pass
 
 
+# TODO: document better
 def boost(
     boost: bool | None = None,
     *,
@@ -502,7 +637,21 @@ def sync(
 ) -> dict[str, str]:
     """Synchronizes requests between elements.
 
-    https://four.htmx.org/reference/attributes/hx-sync
+    Args:
+        selector: An [extended CSS selector](https://four.htmx.org/docs/#targeting-with-extended-selectors) specifying the synchronization element.
+        strategy: The sync strategy.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.sync("closest form", "abort"))
+    <div hx-sync="closest form:abort"></div>
+
+    >>> h.div(hx.sync("this", "replace", inherited=True))
+    <div hx-sync:inherited="this:replace"></div>
+
+    See Also:
+        [view hx-sync in htmx documentation](https://four.htmx.org/reference/attributes/hx-sync)
     """
     return {f"hx-sync{':inherited' if inherited else ''}": f"{selector}:{strategy}"}
 
@@ -510,7 +659,20 @@ def sync(
 def confirm(confirmation_prompt: str, *, inherited: bool = False) -> dict[str, str]:
     """Shows confirmation dialog before request.
 
-    https://four.htmx.org/reference/attributes/hx-confirm
+    Args:
+        confirmation_prompt: String message to user.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.confirm("save?"))
+    <div hx-confirm="save?"></div>
+
+    >>> h.div(hx.confirm("save?", inherited=True))
+    <div hx-confirm:inherited="save?"></div>
+
+    See Also:
+        [view hx-confirm in htmx documentation](https://four.htmx.org/reference/attributes/hx-confirm)
     """
     return {f"hx-confirm{':inherited' if inherited else ''}": confirmation_prompt}
 
@@ -518,7 +680,20 @@ def confirm(confirmation_prompt: str, *, inherited: bool = False) -> dict[str, s
 def validate(validate: bool = True, *, inherited: bool = False) -> dict[str, str]:
     """Validates before submitting request.
 
-    https://four.htmx.org/reference/attributes/hx-validate
+    Args:
+        validate: bool to toggle if element should be validated before request.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.validate())
+    <div hx-validate="true"></div>
+
+    >>> h.div(hx.validate(False))
+    <div hx-validate="false"></div>
+
+    See Also:
+        [view hx-validate in htmx documentation](https://four.htmx.org/reference/attributes/hx-validate)
     """
     return {f"hx-validate{':inherited' if inherited else ''}": str(validate).lower()}
 
@@ -526,7 +701,21 @@ def validate(validate: bool = True, *, inherited: bool = False) -> dict[str, str
 def disable(*selector: _selector, merge: bool = False, inherited: bool = False) -> dict[str, str]:
     """Disables elements during request.
 
-    https://four.htmx.org/reference/attributes/hx-disable
+    Args:
+        selector: An [extended CSS selector](https://four.htmx.org/docs/#targeting-with-extended-selectors).
+        merge: Use merge=True to keep parent selectors and add more.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.disable("#some-button"))
+    <div hx-disable="#some-button"></div>
+
+    >>> h.div(hx.disable("#some-button", merge=True))
+    <div hx-disable:merge="#some-button"></div>
+
+    See Also:
+        [view hx-disable in htmx documentation](https://four.htmx.org/reference/attributes/hx-disable)
     """
     return {
         f"hx-disable{':merge' if merge else ''}{':inherited' if inherited else ''}": ", ".join(
@@ -538,7 +727,19 @@ def disable(*selector: _selector, merge: bool = False, inherited: bool = False) 
 def ignore(*, inherited: bool = False) -> dict[str, bool]:
     """Disables htmx processing for element.
 
-    https://four.htmx.org/reference/attributes/hx-ignore
+    Args:
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.ignore())
+    <div hx-ignore></div>
+
+    >>> h.div(hx.ignore(inherited=True))
+    <div hx-ignore:inherited></div>
+
+    See Also:
+        [view hx-ignore in htmx documentation](https://four.htmx.org/reference/attributes/hx-ignore)
     """
     return {f"hx-ignore{':inherited' if inherited else ''}": True}
 
@@ -563,6 +764,7 @@ def preserve(*, inherited: bool = False) -> dict[str, bool]:
     return {f"hx-preserve{':inherited' if inherited else ''}": True}
 
 
+# TODO: document better
 def status(
     status_code: str | int,
     *,
@@ -658,7 +860,29 @@ def config(
 ) -> dict[str, str]:
     """Configures request behavior.
 
-    https://four.htmx.org/reference/attributes/hx-config
+    The options map to the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
+
+    Args:
+        timeout: Request timeout as a string (i.e. "1s" or "150ms").
+        credentials: Fetch credentials mode.
+        cache: Fetch cache mode.
+        redirect: Fetch redirect mode.
+        referrer: Referrer URL or “no-referrer".
+        integrity: Subresource integrity value.
+        validate: Whether to validate form before submission.
+        append: Use append=True to add child config.
+        inherited: Pass inherited=True to enable inheritance for this attribute.
+
+    Examples:
+
+    >>> h.div(hx.config(timeout="5s"))
+    <div hx-config="timeout:5s"></div>
+
+    >>> h.div(hx.config(timeout="5s", append=True))
+    <div hx-config:append="timeout:5s"></div>
+
+    See Also:
+        [view hx-config in htmx documentation](https://four.htmx.org/reference/attributes/hx-config)
     """
     data: dict[str, str | bool] = {}
     if timeout:
